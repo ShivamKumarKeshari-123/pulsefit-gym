@@ -1,6 +1,8 @@
 # PULSEFIT - Modern High-Energy Gym Website
 
-A high-performance, dark-aesthetic gym and athletic club website built with modern HTML5, Tailwind CSS, custom CSS animations, and vanilla JavaScript.
+🌐 **Live Website:** https://pulsefit-gym-cvm3.onrender.com/
+
+A high-performance, dark-aesthetic gym and athletic club website built with modern HTML5, Tailwind CSS, custom CSS animations, vanilla JavaScript, and a Python + SQLite backend.
 
 ---
 
