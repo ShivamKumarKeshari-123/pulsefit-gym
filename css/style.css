@@ -1,0 +1,274 @@
+/* PulseFit Gym - Modern Athletic High-Energy Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --color-primary: #ccff00; /* Electric Neon Lime */
+  --color-primary-hover: #b8e600;
+  --color-primary-glow: rgba(204, 255, 0, 0.4);
+  
+  --color-accent: #ff3344; /* High-Voltage Crimson */
+  --color-accent-glow: rgba(255, 51, 68, 0.4);
+
+  --bg-dark-950: #07080a;
+  --bg-dark-900: #0d0f14;
+  --bg-dark-850: #13161f;
+  --bg-dark-800: #1b1f2b;
+  --bg-card: rgba(19, 22, 31, 0.82);
+  --border-card: rgba(255, 255, 255, 0.08);
+
+  --hero-bg-url: url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=2000&q=85');
+}
+
+/* Background Themes */
+body.theme-crimson {
+  --color-primary: #ff3344;
+  --color-primary-hover: #e62030;
+  --color-primary-glow: rgba(255, 51, 68, 0.45);
+  --hero-bg-url: url('https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=2000&q=85');
+}
+
+body.theme-iron {
+  --color-primary: #f8fafc;
+  --color-primary-hover: #cbd5e1;
+  --color-primary-glow: rgba(248, 250, 252, 0.35);
+  --hero-bg-url: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85');
+}
+
+body.theme-onyx {
+  --color-primary: #38bdf8;
+  --color-primary-hover: #0284c7;
+  --color-primary-glow: rgba(56, 189, 248, 0.45);
+  --hero-bg-url: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=2000&q=85');
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-dark-950);
+  color: #f1f5f9;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 0.4s ease;
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0b0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #232838;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Subtle Grid Background Pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Animated Particles Canvas */
+#particlesCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.75;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(204, 255, 0, 0.3);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.8), 0 0 20px -3px var(--color-primary-glow);
+  transform: translateY(-3px);
+}
+
+body.theme-crimson .glass-card:hover {
+  border-color: rgba(255, 51, 68, 0.4);
+}
+
+body.theme-iron .glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+body.theme-onyx .glass-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* Glowing Neon Elements */
+.glow-primary {
+  box-shadow: 0 0 25px var(--color-primary-glow);
+}
+
+.glow-accent {
+  box-shadow: 0 0 25px var(--color-accent-glow);
+}
+
+.text-glow-primary {
+  text-shadow: 0 0 15px var(--color-primary-glow);
+}
+
+/* Dynamic Gradient Text */
+.gradient-text-lime {
+  background: linear-gradient(135deg, #ffffff 15%, var(--color-primary) 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Slanted Athletic Badges */
+.skew-athletic {
+  transform: skewX(-12deg);
+}
+.skew-athletic-inner {
+  transform: skewX(12deg);
+}
+
+/* Pulse Animation for Live Spots & Badges */
+@keyframes energyPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.animate-energy-pulse {
+  animation: energyPulse 2.5s infinite ease-in-out;
+}
+
+/* Hero Background Vignette & Gradient Mask */
+.hero-overlay {
+  background: radial-gradient(circle at 60% 40%, var(--color-primary-glow) 0%, transparent 60%),
+              linear-gradient(to top, #07080a 5%, rgba(7, 8, 10, 0.78) 50%, rgba(7, 8, 10, 0.92) 100%),
+              linear-gradient(to right, #07080a 20%, rgba(7, 8, 10, 0.65) 100%);
+  transition: background 0.5s ease;
+}
+
+.hero-bg-img {
+  background-image: var(--hero-bg-url);
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Interactive Gauge for BMI */
+.bmi-meter-bar {
+  height: 10px;
+  background: linear-gradient(90deg, 
+    #38bdf8 0%, 
+    #4ade80 25%, 
+    #facc15 60%, 
+    #f87171 85%, 
+    #ef4444 100%
+  );
+  border-radius: 999px;
+  position: relative;
+}
+
+.bmi-pointer {
+  position: absolute;
+  top: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid #0d0f14;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8), 0 0 6px var(--color-primary);
+  transform: translateX(-50%);
+  transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Toast Notification Styles */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 320px;
+  max-width: 440px;
+  background: #13161f;
+  border: 1px solid var(--border-card);
+  border-left: 4px solid var(--color-primary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideInToast 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInToast {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOutToast {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+}
+
+.toast.toast-leaving {
+  animation: fadeOutToast 0.3s forwards ease-in;
+}
+
+/* Background Theme Selector floating button */
+.theme-pill-btn {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.theme-pill-btn.active {
+  background: var(--color-primary);
+  color: #000000;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px var(--color-primary-glow);
+}
